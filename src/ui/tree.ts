@@ -2,7 +2,7 @@
    The repository explorer renders it; the terminal's ls / cd / cat walk it. */
 
 import {
-  site, identity, projects, papers, credentials, awards, community, channels, msc, btech, roles, numbers,
+  site, identity, projects, papers, credentials, awards, community, channels, btech, roles, numbers,
   commits, voicePassport, pipeline, vtv, saa, careerOs, autrad,
 } from '../data';
 import { esc } from '../render';
@@ -48,20 +48,20 @@ export function buildTree(): TNode {
       title: identity.name, lead: `${identity.role} · ${identity.focusLine}. ${identity.background}. Now ${identity.currently.join(', ')}.`,
       meta: [['Location', identity.location], ['Focus', identity.focus.join(', ')]],
       sections: [
-        { h: 'By the numbers', list: numbers.map(n => `${n.value}${n.suffix} ${n.label}`).concat('Rank 2 of 66 in the BTech cohort') },
+        { h: 'By the numbers', list: numbers.map(n => `${n.value}${n.suffix} ${n.label}`) },
         { h: 'How to read this repository', p: 'Every folder is a part of my work. Open a file to read it; the button at the bottom jumps to the same thing on the web page.' },
       ],
       links: [{ label: 'GitHub', url: site.links.github }, { label: 'LinkedIn', url: site.links.linkedin }],
       anchor: 'top',
     }),
     dir('experience', [
-      ...roles.map(r => file(`${r.id === 'accenture' ? 'accenture' : 'tech-stalwart-internship'}.md`, {
+      ...roles.map(r => file(`${r.id}.md`, {
         title: `${r.title}, ${r.company}`, lead: r.summary, meta: [['Period', r.period], ['Location', r.place]],
-        sections: r.id === 'accenture' ? [{ h: 'Impact', list: ['170+ production contributions', '20+ critical defects resolved within SLA', 'Promoted in ~21 months, ahead of cycle', 'Cheer Award (2025) · Client recognition (2026)'] }] : [],
+        sections: r.bullets ? [{ h: 'Key Highlights', list: r.bullets }] : [],
         anchor: 'work',
       })),
-      file('the-pre-release-catch.md', {
-        title: 'The bug that never reached production', lead: 'Client and project details stay confidential. This is the shape of what happened.',
+      file('deployment-bug-fix.md', {
+        title: 'The bug that broke on deployment', lead: 'Diagnosing and resolving a distributed timezone failure across GCP App Engine and Firestore.',
         sections: [{ h: 'Stages', list: pipeline.map(p => `${p.stage}: ${p.text}`) }], anchor: 'work',
       }),
     ]),
@@ -139,8 +139,7 @@ export function buildTree(): TNode {
       action: { label: 'Open in the vault', name: 'cred', arg: c.id },
     }))),
     dir('education', [
-      file('msc-edinburgh.md', { title: `${msc.programme}, ${msc.university}`, lead: `${msc.years}. ${msc.totalCredits} credits, all SCQF level 11.`, sections: [{ h: 'Modules', list: msc.modules.map(m => `${m.code} · ${m.name} (${m.drps}, ${m.term}, ${m.credits} credits, ${m.assessment})`) }, ...msc.modules.map(m => ({ h: `${m.code}: ${m.name}`, p: m.summary + (m.mine ? ` What I'm building: ${m.mine}` : ''), list: m.outcomes }))], anchor: 'now' }),
-      file('btech-vvit.md', { title: `${btech.degree}, ${btech.school}`, lead: `${btech.period} · ${btech.place}`, meta: [['GPA', btech.gpa], ['Rank', btech.rank], ['Specialisation', btech.specialisation]], sections: [{ h: 'Coursework', list: btech.coursework }] }),
+      file('btech-srgec.md', { title: `${btech.degree}, ${btech.school}`, lead: `${btech.period} · ${btech.place}`, meta: [['Specialisation', btech.specialisation]], sections: [{ h: 'Coursework', list: btech.coursework }], anchor: 'now' }),
     ]),
     dir('awards', [file('awards.md', { title: 'Awards', sections: [{ h: 'Recognition', list: awards.map(a => `${a.year} · ${a.title}, ${a.org}${a.text ? '. ' + a.text : ''}`) }], anchor: 'recognition' }),
       file('community.md', { title: 'Community', sections: [{ h: 'On stage and in the room', list: community.map(c => `${c.role} · ${c.where}${c.what ? ' (' + c.what + ')' : ''}`) }], anchor: 'recognition' })]),

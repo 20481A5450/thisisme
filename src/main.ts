@@ -419,7 +419,7 @@ const cmds: Cmd[] = [
   { label: 'Salesforce AI Agent: deploy to production', kind: 'Action', run: () => actions['saa-prod'](), keys: 'salesforce agent risk approval deploy production change set' },
   { label: 'Career OS: watch it fill a form', kind: 'Action', run: () => actions['cos-fill'](), keys: 'job applications autofill career os apply track' },
   { label: 'AuTrad: every research version', kind: 'Action', run: () => actions['aut-v11'](), keys: 'quant trading backtest research alpha nse' },
-  { label: 'Education: MSc Edinburgh', kind: 'Section', run: goCmd('now'), keys: 'university modules courses btech' },
+  { label: 'Education: B.Tech AI & Data Science', kind: 'Section', run: goCmd('now'), keys: 'education btech srgec university college' },
   { label: 'Skills (stack trace)', kind: 'Section', run: goCmd('stack'), keys: 'tech stack' },
   { label: 'Certificates', kind: 'Section', run: goCmd('credentials'), keys: 'credential vault certifications azure aws salesforce' },
   { label: 'Awards and community', kind: 'Section', run: goCmd('recognition'), keys: 'recognition leadership ideathon hackathon appathon iqoo competitions' },

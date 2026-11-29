@@ -1,6 +1,6 @@
-# Rajesh Kumar Kona · Portfolio
+# Zohaib Shaik · Portfolio
 
-My personal site at **https://0krk0.dev/** (also reachable at https://0krk0.github.io/aboutme/, which GitHub redirects). It's built around one idea: my career shown as `git log --graph`. Five branches (`main`, `systems`, `enterprise`, `ai`, `research`) all merge into **HEAD → MSc Edinburgh**.
+My personal site currently at https://20481A5450.github.io/aboutme/. It's built around one idea: my career shown as `git log --graph`. Five branches (`main`, `systems`, `enterprise`, `ai`, `research`) all merge into **HEAD → MSc Edinburgh**.
 
 It's a static site built with TypeScript and Vite, with no framework. The HTML is prerendered at build time, so the page is complete before any JavaScript runs.
 
