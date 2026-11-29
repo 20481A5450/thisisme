@@ -18,7 +18,12 @@ export interface Credential {
   validUntil?: string;
   image?: string;
   details?: string;
-  includes?: { title: string; verify: string; image?: string }[];
+  includes?: { title: string; verify: string; image?: string }[  { id: 'azure-ai-fundamentals', title: 'Azure AI Fundamentals', issuer: 'Microsoft', date: '2024', sort: 2024.1, cat: 'AI', kind: 'Certification', details: 'Foundational knowledge of AI and ML concepts and Azure services.' },
+  { id: 'ibm-sql-db', title: 'SQL and Relational Databases', issuer: 'IBM', date: '2023', sort: 2023.9, cat: 'Programming', kind: 'Course', details: 'Learned SQL basics and relational databases through hands‑on exercises.' },
+  { id: 'ccnav7', title: 'CCNAv7: Introduction to Networks', issuer: 'Cisco Networking Academy', date: '2023', sort: 2023.8, cat: 'Programming', kind: 'Certification', details: 'Configure switches, routers, IPv4/IPv6, troubleshoot connectivity, and apply OSI model concepts.' },
+  { id: 'pcap-python', title: 'PCAP: Programming Essentials in Python', issuer: 'OpenEDG Python Institute', date: '2024', sort: 2024.2, cat: 'Programming', kind: 'Certification', details: 'Covers Python fundamentals, OOP, and prepares for PCAP – Certified Associate in Python Programming.' },
+  { id: 'cla-c', title: 'CLA: Programming Essentials in C', issuer: 'C++ Institute', date: '2024', sort: 2024.3, cat: 'Programming', kind: 'Certification', details: 'C programming fundamentals; prepares for CLA – C Programming Language Certified Associate.' },
+];
   /** true when no file was supplied yet. The vault shows this honestly. */
   pending?: boolean;
 }
@@ -75,5 +80,10 @@ export const credentials: Credential[] = [
     verify: cv('H8YLHC29QD32'), image: 'meta-javascript' },
   { id: 'meta-frontend', title: 'Introduction to Front-End Development', issuer: 'Meta · Coursera', date: '12 Nov 2022', sort: 2022.869, cat: 'Web', kind: 'Course',
     verify: cv('BAEE4R3FJD54'), image: 'meta-frontend' },
+  { id: 'azure-ai-fundamentals', title: 'Azure AI Fundamentals', issuer: 'Microsoft', date: '2024', sort: 2024.1, cat: 'AI', kind: 'Certification', details: 'Foundational knowledge of AI and ML concepts and Azure services.' },
+  { id: 'ibm-sql-db', title: 'SQL and Relational Databases', issuer: 'IBM', date: '2023', sort: 2023.9, cat: 'Programming', kind: 'Course', details: 'Learned SQL basics and relational databases through hands‑on exercises.' },
+  { id: 'ccnav7', title: 'CCNAv7: Introduction to Networks', issuer: 'Cisco Networking Academy', date: '2023', sort: 2023.8, cat: 'Programming', kind: 'Certification', details: 'Configure switches, routers, IPv4/IPv6, troubleshoot connectivity, and apply OSI model concepts.' },
+  { id: 'pcap-python', title: 'PCAP: Programming Essentials in Python', issuer: 'OpenEDG Python Institute', date: '2024', sort: 2024.2, cat: 'Programming', kind: 'Certification', details: 'Covers Python fundamentals, OOP, and prepares for PCAP – Certified Associate in Python Programming.' },
+  { id: 'cla-c', title: 'CLA: Programming Essentials in C', issuer: 'C++ Institute', date: '2024', sort: 2024.3, cat: 'Programming', kind: 'Certification', details: 'C programming fundamentals; prepares for CLA – C Programming Language Certified Associate.' },
 ];
 
