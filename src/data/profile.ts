@@ -11,7 +11,7 @@ export const site = {
   location: 'Bangalore, Karnataka, India',
   title: 'Zohaib Shaik · AI & Data Science Engineer',
   description:
-    'AI and Data Science graduate with 1.2 years of experience at Marelli, a leading automotive company. Based in Bangalore, originally from Vijayawada, and focused on solving real-world data and intelligent system problems.',
+    'AI and Data Science graduate with 1.5 years of experience at Marelli, a leading automotive company. Based in Bangalore, originally from Vijayawada, and focused on solving real-world data and intelligent system problems.',
   email: 'shaikzohaibgec@gmail.com',
   links: {
     github: 'https://github.com/20481A5450',
