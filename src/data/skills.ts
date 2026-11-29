@@ -5,8 +5,10 @@
 import type { Lane } from './timeline';
 
 /* ── Stack trace: every skill → where it was used ──────────── */
-export interface Evidence { id: string; label: string; kind: 'Work' | 'Product' | 'Research' | 'Project' | 'Credential' | 'MSc' | 'Teaching'; lane: Lane }
+export interface Evidence { id: string; label: string; kind: 'Work' | 'Product' | 'Research' | 'Project' | 'Credential' | 'Education' | 'Teaching'; lane: Lane }
 export const evidence: Evidence[] = [
+  { id: 'marelli', label: 'Marelli', kind: 'Work', lane: 'enterprise' },
+  { id: 'smollan', label: 'Smollan (Google Projects)', kind: 'Work', lane: 'enterprise' },
   { id: 'accenture', label: 'Accenture', kind: 'Work', lane: 'enterprise' },
   { id: 'tss', label: 'Tech Stalwart internship', kind: 'Work', lane: 'enterprise' },
   { id: 'lexora', label: 'LexoraAI', kind: 'Product', lane: 'ai' },
@@ -30,9 +32,9 @@ export const evidence: Evidence[] = [
   { id: 'c-ucsd', label: 'UC San Diego specialization', kind: 'Credential', lane: 'main' },
   { id: 'c-meta', label: 'Meta courses', kind: 'Credential', lane: 'main' },
   { id: 'c-ai', label: 'AI credentials', kind: 'Credential', lane: 'ai' },
-  { id: 'm-ml', label: 'MLP + ML Systems', kind: 'MSc', lane: 'main' },
-  { id: 'm-bdl', label: 'Blockchains & Distributed Ledgers', kind: 'MSc', lane: 'main' },
-  { id: 'm-acp', label: 'Applied Cloud Programming', kind: 'MSc', lane: 'main' },
+  { id: 'm-ml', label: 'B.Tech AI & ML', kind: 'Education', lane: 'main' },
+  { id: 'm-bdl', label: 'B.Tech Data Science & Analytics', kind: 'Education', lane: 'main' },
+  { id: 'm-acp', label: 'B.Tech Cloud & Big Data', kind: 'Education', lane: 'main' },
   { id: 'youtube', label: 'YouTube teaching', kind: 'Teaching', lane: 'main' },
 ];
 
@@ -78,4 +80,3 @@ export const skills: { group: string; items: { name: string; ev: string[] }[] }[
     { name: 'Databases (SQL, MongoDB, SQLite)', ev: ['web3', 'accenture'] },
   ] },
 ];
-

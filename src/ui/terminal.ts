@@ -1,6 +1,6 @@
 /* Terminal mode: a small shell that navigates the portfolio for real. */
 
-import { commandList, openTargets, commits, projects, identity, site, channels, awards, msc, btech, skills, credentials, projectById, papers } from '../data';
+import { commandList, openTargets, commits, projects, identity, site, channels, awards, btech, skills, credentials, projectById, papers } from '../data';
 import { esc } from '../render';
 import { $, $$, openModal, closeModal, store, run as act, toggleTheme } from './core';
 import { buildTree, findNode, docToText, readmeOf, type TNode } from './tree';
@@ -52,15 +52,14 @@ function neofetch() {
     '  <b class="c-hd">@</b> HEAD     ',
   ];
   const info = [
-    `${ok('rajesh')}@${ok('portfolio')}`,
+    `${ok(site.shortName.toLowerCase())}@${ok('portfolio')}`,
     '----------------',
-    `${hi_('OS')}        MSc Computer Science 2026–27`,
-    `${hi_('Host')}      University of Edinburgh`,
-    `${hi_('Kernel')}    2 years enterprise engineering (Accenture)`,
-    `${hi_('Uptime')}    since 2020 · BTech CSE, rank 2/66`,
-    `${hi_('Shell')}     Apex · Java · Python · JavaScript · SQL`,
-    `${hi_('Products')}  LexoraAI (6.7M+ requests) · Atlas · ownVoicz`,
-    `${hi_('Research')}  3 peer-reviewed papers`,
+    `${hi_('Role')}      ${identity.role}`,
+    `${hi_('Focus')}     ${identity.focusLine}`,
+    `${hi_('Background')} ${identity.background}`,
+    `${hi_('Education')}  ${btech.degree}`,
+    `${hi_('College')}    ${btech.school}`,
+    `${hi_('Shell')}     Python · Java · SQL · JavaScript`,
     `${hi_('Vault')}     ${credentials.length} credentials`,
   ];
   art.forEach((a, i) => line(`<span class="nf">${a}</span>${info[i] ?? ''}`));
@@ -130,10 +129,9 @@ export function runCommand(cmdline: string) {
     case 'contact': leave(() => act('hire'), 'opening contact …'); break;
     case 'github': openThing('github'); break;
     case 'education':
-      line(`${hi_(msc.programme)}, ${esc(msc.university)} · ${msc.years}`);
-      msc.modules.forEach(m => { line(`  ${m.code.padEnd(5)} ${esc(m.name)} ${dim(`${m.drps} · ${m.term} · ${m.credits} cr`)}`); if (m.mine) line(`        ${dim('→ ' + esc(m.mine))}`); });
-      line(dim(`  Details: explorer → education/msc-edinburgh.md, or the course pages on DRPS`));
-      line(`\n${hi_(esc(btech.degree))}, ${esc(btech.school)} · ${esc(btech.period)}\n  GPA ${btech.gpa} · rank ${esc(btech.rank)}`);
+      line(`${hi_(esc(btech.degree))}, ${esc(btech.school)} · ${esc(btech.period)}`);
+      line(`  Specialisation: ${esc(btech.specialisation)}`);
+      line(`  Coursework: ${btech.coursework.join(', ')}`);
       line(dim('\n') + cmdBtn('open education'));
       break;
     case 'skills': skills.forEach(g => line(`${hi_(esc(g.group.padEnd(22)))} ${g.items.map(i => esc(i.name)).join(' · ')}`)); line(dim('\n') + cmdBtn('open skills')); break;

@@ -1,6 +1,6 @@
 import {
   site, lanes, commits, numbers, pipeline, workBullets, atlasStages, atlasRails, voicePillars,
-  archive, papers, msc, credentials, evidence, skills, awards, community, channels,
+  archive, papers, btech, credentials, evidence, skills, awards, community, channels,
   voicePassport, voiceThemes, projectById, vtv, saa, careerOs, autrad,
   type Commit, type Lane,
 } from './data';
@@ -131,7 +131,7 @@ function renderLog() {
 
 /* ── sections ────────────────────────────────────────────── */
 function nav() {
-  const items = [['work', 'Work'], ['lexora', 'Products'], ['research', 'Research'], ['now', 'MSc'], ['credentials', 'Credentials']];
+  const items = [['work', 'Work'], ['lexora', 'Products'], ['research', 'Research'], ['now', 'Education'], ['credentials', 'Credentials']];
   return `<a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <a class="mark" href="#top" aria-label="Zohaib Shaik, home"><span class="mark-glyph" aria-hidden="true">zs</span><span class="mark-path">~/zohaib</span></a>
@@ -189,7 +189,6 @@ function shortlog() {
     <dl class="sl-grid">${numbers.map(n => `
       <div class="sl-item"><dt class="sl-label">${esc(n.label)}<span class="sl-note">${esc(n.note)}</span></dt>
       <dd class="sl-value" data-count="${n.value}" data-decimals="${n.decimals ?? 0}" data-suffix="${esc(n.suffix)}">${n.value}${esc(n.suffix)}</dd></div>`).join('')}
-      <div class="sl-item"><dt class="sl-label">undergraduate cohort rank<span class="sl-note">BTech CSE, VVIT · GPA 8.65/10</span></dt><dd class="sl-value">2<span class="sl-of">/66</span></dd></div>
     </dl>
   </section>`;
 }
@@ -197,24 +196,24 @@ function shortlog() {
 function work() {
   return `<section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      ${eyebrow('enterprise', 'enterprise · Aug 2024 – Sep 2026')}
+      ${eyebrow('enterprise', 'enterprise · Marelli')}
       <div class="split">
         <div>
-          <h2 id="work-h" class="h2">Production work, under SLA</h2>
-          <p class="role"><strong>Associate Engineer (Product Development)</strong><span>Marelli · Bengaluru, India</span></p>
+          <h2 id="work-h" class="h2">Industrial engineering & data solutions</h2>
+          <p class="role"><strong>Engineer / AI & Data Science Focus</strong><span>Marelli · Bengaluru, India</span></p>
           <ul class="bullets">${workBullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
         </div>
         <dl class="impact">
-          <div><dt>production contributions</dt><dd>170+</dd></div>
-          <div><dt>critical defects resolved within SLA</dt><dd>20+</dd></div>
-          <div><dt>months to promotion, ahead of cycle</dt><dd>~21</dd></div>
+          <div><dt>industry engineering experience</dt><dd>1.5 yrs</dd></div>
+          <div><dt>REST APIs engineered & tested</dt><dd>50+</dd></div>
+          <div><dt>cloud service uptime achieved</dt><dd>90%+</dd></div>
         </dl>
       </div>
 
       <div class="case" aria-labelledby="case-h">
         <div class="case-head">
-          <h3 id="case-h" class="h3">The bug that never reached production</h3>
-          <p class="case-note">Client and project details stay confidential. This shows the shape of what happened.</p>
+          <h3 id="case-h" class="h3">The bug that broke on deployment</h3>
+          <p class="case-note">Diagnosing and resolving a distributed timezone failure across GCP App Engine and Firestore.</p>
         </div>
         <ol class="pipe" data-pipe>${pipeline.map((p, i) => `
           <li class="pipe-stage${p.alert ? ' is-alert' : ''}${p.ok ? ' is-ok' : ''}" data-step="${i}">
@@ -231,7 +230,7 @@ function work() {
         </div>
       </div>
 
-      <p class="aside-row"><span class="aside-k">Before Accenture</span> Full-stack engineer intern at Tech Stalwart Solution (Jun–Jul 2023). Improved page-load speed by roughly 15% with React.js and co-deployed the company website on AWS.</p>
+      <p class="aside-row"><span class="aside-k">Prior Experience</span> Backend Engineer Intern at Smollan (Jul 2024 – May 2025, Remote). Built and tested 50+ REST API endpoints (Python, FastAPI, Firebase, BigQuery) for Google internal projects on GCP, deployed scalable data pipelines, and achieved 90%+ uptime with custom health-check monitoring.</p>
     </div>
   </section>`;
 }
@@ -430,41 +429,22 @@ function research() {
 }
 
 function now() {
-  const terms = ['Full year', 'Semester 1', 'Semester 2', 'Summer'];
   return `<section class="section" id="now" aria-labelledby="now-h">
     <div class="wrap">
-      ${eyebrow('main', 'main · HEAD · ' + msc.years)}
-      <h2 id="now-h" class="h2">Now: ${esc(msc.programme)}, ${esc(msc.university)}</h2>
-      <p class="prose narrow">I came to Edinburgh with two years of production engineering behind me. These are the eight courses I'm taking this year: what each one teaches, what it expects me to be able to do at the end, and what I'm building in it. Course details come from the University's public course catalogue (<a href="${msc.source}" target="_blank" rel="noopener">DRPS</a>).</p>
-      <div class="credits" data-credits>
-        <p class="credits-scale"><span>0</span><span>${msc.totalCredits} credits · all SCQF level 11</span></p>
-        <div class="credit-bar" role="list">${msc.modules.map(m => `
-          <button type="button" role="listitem" class="credit" data-term="${esc(m.term)}" data-code="${m.code}" style="flex-grow:${m.credits}" aria-label="${esc(m.name)}, ${m.credits} credits, ${esc(m.term)}">
-            <span class="cr-code">${m.code}</span><span class="cr-n">${m.credits}</span>
-          </button>`).join('')}
-        </div>
-        <div class="credit-legend">${terms.map(t => `<span data-term="${t}"><i></i>${t}${t === 'Semester 1' ? ' · this term' : ''}</span>`).join('')}</div>
+      ${eyebrow('main', `main · ${btech.period}`)}
+      <h2 id="now-h" class="h2">Education: ${esc(btech.degree)}</h2>
+      <p class="role"><strong>${esc(btech.school)}</strong><span>${esc(btech.place)} · ${esc(btech.period)}</span></p>
+      <p class="prose narrow">Specialisation in ${esc(btech.specialisation)}. Built foundational and advanced depth across machine learning, analytical systems, and software engineering.</p>
+      <div class="case">
+        <h3 class="h3">Core Coursework & Areas of Study</h3>
+        <ul class="bullets">${btech.coursework.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
       </div>
-      <ul class="modules">${msc.modules.map(m => `
-        <li class="module" id="mod-${m.code.toLowerCase()}" data-code="${m.code}" data-term="${esc(m.term)}">
-          <span class="mod-code">${m.code}</span>
-          <span class="mod-name">${esc(m.name)}</span>
-          <span class="mod-term">${m.drps} · ${esc(m.term)} · ${m.credits} credits · ${esc(m.assessment)}</span>
-          <p class="mod-sum">${esc(m.summary)}</p>
-          ${m.mine ? `<p class="mod-mine"><b>What I'm building</b> ${esc(m.mine)}</p>` : ''}
-          <details class="mod-more">
-            <summary>Learning outcomes</summary>
-            <ul>${m.outcomes.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
-            <p class="mod-links">${m.builds.length ? 'Builds on ' + m.builds.map(esc).join(', ') + ' · ' : ''}<a href="${m.url}" target="_blank" rel="noopener">Course page on DRPS ↗</a></p>
-          </details>
-        </li>`).join('')}
-      </ul>
     </div>
   </section>`;
 }
 
 function stack() {
-  const kinds = ['Work', 'Product', 'Project', 'Research', 'Credential', 'MSc', 'Teaching'] as const;
+  const kinds = ['Work', 'Product', 'Project', 'Research', 'Credential', 'Education', 'Teaching'] as const;
   return `<section class="section" id="stack" aria-labelledby="st-h">
     <div class="wrap">
       ${eyebrow('main', 'stack trace')}
@@ -537,7 +517,7 @@ function explain() {
     <div class="wrap">
       ${eyebrow('main', 'teaching · produced in OBS Studio')}
       <h2 id="ex-h" class="h2">Build. Learn. Explain.</h2>
-      <p class="prose narrow">If I can explain something from scratch, I understand it. I teach computer science on YouTube and document the Edinburgh MSc as it happens.</p>
+      <p class="prose narrow">If I can explain something from scratch, I understand it. Sharing technical concepts, project walkthroughs, and engineering insights.</p>
       <div class="channels">${channels.map(c => `
         <a class="channel" href="${esc(c.url)}" target="_blank" rel="noopener">
           <span class="ch-mode">${esc(c.mode)}</span>

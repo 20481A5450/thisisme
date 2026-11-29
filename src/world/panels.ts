@@ -1,7 +1,7 @@
 /* What each exhibit says when you open it. Shared by every view of Rajesh World. */
 
 import {
-  projects, papers, awards, channels, voicePillars, credentials, msc, identity, community, type Lane,
+  projects, papers, awards, channels, voicePillars, credentials, btech, identity, community, type Lane,
 } from '../data';
 import { esc } from '../render';
 import type { Placed } from './layout';
@@ -22,7 +22,7 @@ const metric = (v: string, k: string) => `<div class="w-m"><b>${esc(v)}</b><span
 const list = (xs: string[]) => `<ul class="w-list">${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 
 export function contentFor(target: Placed | { id: 'hub' } | { id: 'secret' }): string {
-  if (target.id === 'hub') return panelHtml('central hub', identity.name, `<p>${esc(identity.role)} · ${esc(identity.focusLine)}</p><div class="w-metrics">${metric(identity.location, 'location')}${metric('MSc CS', 'University of Edinburgh')}${metric('2+ yrs', 'enterprise engineering')}</div><p class="w-note">Every path from here leads to a part of my work. Press <kbd>M</kbd> for the map.</p>`, [{ label: 'Open the map', run: 'map', solid: true }]);
+  if (target.id === 'hub') return panelHtml('central hub', identity.name, `<p>${esc(identity.role)} · ${esc(identity.focusLine)}</p><div class="w-metrics">${metric(identity.location, 'location')}${metric('B.Tech AI & DS', 'SRGEC')}${metric('1.2+ yrs', 'industry experience')}</div><p class="w-note">Every path from here leads to a part of my work. Press <kbd>M</kbd> for the map.</p>`, [{ label: 'Open the map', run: 'map', solid: true }]);
   if (target.id === 'secret') return panelHtml('hidden', 'An old build server', `<p>Still humming. A sticky note on the rack reads:</p><pre class="w-pre">$ sudo unlock</pre><p class="w-note">Try it in the terminal.</p>`, [{ label: 'Open the terminal', run: 'terminal', solid: true }]);
   const e = target as Placed, ref = e.ref;
   if (ref.type === 'project') {
@@ -56,15 +56,15 @@ export function contentFor(target: Placed | { id: 'hub' } | { id: 'secret' }): s
   const id = ref.id;
   const cats = ['AI', 'Cloud', 'Salesforce', 'Programming', 'Web', 'Other'].map(c => `${c}: ${credentials.filter(x => x.cat === c).length}`);
   const byId: Record<string, [string, string, string, Btn[], Lane?]> = {
-    impact: ['enterprise · Accenture', 'Production terminal', `<div class="w-metrics">${metric('170+', 'production contributions')}${metric('20+', 'critical defects resolved')}${metric('~21 mo', 'to promotion')}</div><p>Software Engineer (Salesforce Developer), Aug 2024 – Sep 2026. Enterprise CRM systems and integrations under strict SLAs.</p>`, [{ label: 'View experience', goto: 'work', solid: true }], 'enterprise'],
+    impact: ['enterprise · Marelli', 'Production terminal', `<div class="w-metrics">${metric('1.5 yrs', 'industry experience')}${metric('50+', 'REST APIs engineered')}${metric('90%+', 'service uptime')}</div><p>Engineer / AI & Data Science Focus, Marelli. Industrial engineering, data pipelines, and analytical systems.</p>`, [{ label: 'View experience', goto: 'work', solid: true }], 'enterprise'],
     crm: ['enterprise · building', 'CRM Systems', '<p>Enterprise CRM solutions in Apex, Lightning Web Components, SOQL and Flow, cutting manual processing.</p>', [{ label: 'View experience', goto: 'work', solid: true }], 'enterprise'],
     integrations: ['enterprise · building', 'API Integrations', '<p>Secure REST API integrations for reliable two-way data exchange between core systems and third-party enterprise services.</p>', [{ label: 'View experience', goto: 'work', solid: true }], 'enterprise'],
-    quality: ['enterprise · case study', 'The bug that never reached production', '<p>Before a release, I identified a critical defect, found its cause and resolved it. The client avoided a significant business loss and the onshore team formally recognised the catch.</p><p class="w-note">Client details stay confidential.</p>', [{ label: 'Replay the case study', run: 'pipe-go', solid: true }], 'enterprise'],
-    tss: ['enterprise · Jun–Jul 2023', 'Before Accenture', '<p>Full-stack engineer intern at Tech Stalwart Solution. Improved page-load speed by roughly 15% with React.js and co-deployed the company website on AWS.</p>', [{ label: 'View experience', goto: 'work' }], 'enterprise'],
+    quality: ['enterprise · case study', 'The bug that broke on deployment', '<p>Diagnosed and resolved a distributed timezone failure across GCP App Engine and Firestore on Google internal projects, restoring 90%+ service uptime.</p>', [{ label: 'Replay the case study', run: 'pipe-go', solid: true }], 'enterprise'],
+    tss: ['enterprise · Jul 2024 – May 2025', 'Smollan Internship', '<p>Backend Engineer Intern at Smollan (Google Projects). Built 50+ REST APIs (Python, FastAPI, Firebase, BigQuery) on GCP, automated health-checks, and maintained 90%+ uptime.</p>', [{ label: 'View experience', goto: 'work' }], 'enterprise'],
     vault: ['systems · vault', 'Certification Vault', `<p>${credentials.length} credentials with IDs and verify links.</p>${list(cats)}`, [{ label: 'Open the credential vault', goto: 'credentials', solid: true }], 'systems'],
-    msc: ['main · HEAD', `${msc.programme}`, `<p>${esc(msc.university)}, ${esc(msc.years)}.</p><div class="w-metrics">${metric('AI', 'area')}${metric('ML', 'area')}${metric('Systems', 'area')}${metric('Research', 'area')}</div>`, [{ label: 'Open MSc section', goto: 'now', solid: true }]],
-    modules: ['main · this year', 'Modules', list(msc.modules.map(m => `${m.code} · ${m.name} (${m.term})`)), [{ label: 'Open MSc section', goto: 'now', solid: true }]],
-    dissertation: ['main · planned', 'MSc Dissertation', '<p>60 credits, summer 2027. Topic not chosen yet.</p>', [{ label: 'Open MSc section', goto: 'now' }]],
+    msc: ['main · education', `${btech.degree}`, `<p>${esc(btech.school)}, ${esc(btech.period)}.</p><div class="w-metrics">${metric('AI', 'area')}${metric('DS', 'area')}${metric('Systems', 'area')}${metric('Marelli', 'industry')}</div>`, [{ label: 'Open Education section', goto: 'now', solid: true }]],
+    modules: ['main · education', 'Core Coursework', list(btech.coursework), [{ label: 'Open Education section', goto: 'now', solid: true }]],
+    dissertation: ['main · graduation', 'Academic Degree', `<p>${esc(btech.degree)} completed at ${esc(btech.school)} (${esc(btech.period)}).</p>`, [{ label: 'Open Education section', goto: 'now' }]],
     voiceid: ['ai · shared idea', 'Voice ID', '<p>The question both voice projects ask: who decides how a voice gets used?</p><p><b>Voice Passport</b> (ideathon prototype, Aug 2026) answers it with portable consent: scoped, time-limited permissions and receipts.</p><p><b>ownVoicz</b> (in development) plans a voice identity its owner can use anywhere.</p><p class="w-note">Separate projects. Related themes.</p>', [{ label: 'See how they connect', goto: 'voicepassport', solid: true }], 'ai'],
     agentic: ['ai · lab', 'Agentic AI', '<p>Accenture Agentic AI badge (2025). Atlas is where it gets applied: agents acting through MCP tools, with verification and human approval.</p>', [{ label: 'Open Atlas', goto: 'atlas', solid: true }], 'ai'],
     ml: ['ai · lab', 'Machine Learning', list(['Paper: Advancements in Artistic Style Transfer (IRJET 2023)', 'Microsoft Certified: Azure AI Engineer Associate (2023)', 'This year: Machine Learning Practical and Machine Learning Systems']), [{ label: 'Open research', goto: 'research', solid: true }], 'ai'],
@@ -75,4 +75,3 @@ export function contentFor(target: Placed | { id: 'hub' } | { id: 'secret' }): s
   const c = byId[id];
   return panelHtml(c[0], c[1], c[2], c[3], c[4] ?? 'main');
 }
-
